@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="particles" id="pts"></div>
+
+<div class="page-wrap">
+  <div class="card">
+
+    <!-- LEFT -->
+    <div class="left">
+      <div>
+        <div class="time-big" id="clk">00:00</div>
+        <div class="time-day" id="clkDay">—</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="search-wrap">
+        <div class="row">
+          <input id="inp" type="text" placeholder="Search city…" autocomplete="off"
+                 onkeydown="if(event.key==='Enter')go()">
+          <button class="btn-go" onclick="go()">Search</button>
+        </div>
+        <button class="btn-loc" onclick="geo()">📍 Use my location</button>
+        <div class="err" id="err"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="city-block">
+        <div class="city-name" id="cName">WeatherWise</div>
+        <div class="city-sub" id="cSub">The Sky, simplified</div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div class="empty-state" id="empty">
+        <div class="empty-icon">🌤️</div>
+        <p>Enter any city above<br>to reveal its atmosphere ✨</p>
+      </div>
+
+      <div class="spinner" id="spin"></div>
+
+      <div class="wx-panel" id="wx">
+        <div class="hero">
+          <div>
+            <div class="hero-temp" id="temp">--°</div>
+            <div class="hero-cond" id="cond">—</div>
+          </div>
+          <div class="wx-icon" id="ico">🌤️</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat" id="s0">
+            <div class="stat-ico">🌡️</div>
+            <div class="stat-lbl">Feels Like</div>
+            <div class="stat-val"><span id="feels">--</span><span class="stat-unit">°</span></div>
+            <div class="pill"><div class="pill-fill" id="pf"></div></div>
+          </div>
+          <div class="stat" id="s1">
+            <div class="stat-ico">💧</div>
+            <div class="stat-lbl">Humidity</div>
+            <div class="stat-val"><span id="hum">--</span><span class="stat-unit">%</span></div>
+            <div class="pill"><div class="pill-fill" id="ph"></div></div>
+          </div>
+          <div class="stat" id="s2">
+            <div class="stat-ico">👁️</div>
+            <div class="stat-lbl">Visibility</div>
+            <div class="stat-val"><span id="vis">--</span><span class="stat-unit"> km</span></div>
+            <div class="pill"><div class="pill-fill" id="pv"></div></div>
+          </div>
+          <div class="stat" id="s3">
+            <div class="stat-ico">☀️</div>
+            <div class="stat-lbl">UV Index</div>
+            <div class="stat-val"><span id="uv">--</span></div>
+            <div class="pill"><div class="pill-fill" id="pu"></div></div>
+          </div>
+          <div class="stat" id="s4">
+            <div class="stat-ico">🌬️</div>
+            <div class="stat-lbl">Wind</div>
+            <div class="stat-val"><span id="wind">--</span><span class="stat-unit"> km/h</span></div>
+            <div class="pill"><div class="pill-fill" id="pw"></div></div>
+          </div>
+          <div class="stat" id="s5">
+            <div class="stat-ico">🔵</div>
+            <div class="stat-lbl">Pressure</div>
+            <div class="stat-val"><span id="press">--</span><span class="stat-unit"> hPa</span></div>
+            <div class="pill"><div class="pill-fill" id="pp"></div></div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="live"><div class="dot"></div> Live · Open-Meteo</div>
+          <div id="upd">—</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
